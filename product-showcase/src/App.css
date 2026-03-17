@@ -1,0 +1,226 @@
+/* ===== VIDEO BANNER ===== */
+.video-banner {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.banner-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.48) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.banner-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 300;
+  letter-spacing: 12px;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 0 20px;
+  line-height: 1;
+}
+
+.banner-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 300;
+  letter-spacing: 3px;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-arrow {
+  font-size: 1.4rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(10px); }
+  60% { transform: translateY(5px); }
+}
+
+/* ===== PRODUCT SHOWCASE — 풀스크린 프레젠테이션 ===== */
+
+/* 섹션 하나 = 뷰포트 전체 */
+.ps-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 3D 캔버스가 섹션을 완전히 채움 */
+.ps-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ps-canvas canvas {
+  cursor: grab;
+}
+.ps-canvas canvas:active {
+  cursor: grabbing;
+}
+
+.canvas-loader {
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  color: #888;
+}
+
+/* ===== 오버레이 텍스트 4코너 ===== */
+
+/* 좌상단 */
+.ps-top-left {
+  position: absolute;
+  top: 48px;
+  left: 60px;
+  z-index: 10;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.ps-number {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 4px;
+  color: #aaa;
+}
+
+.ps-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: 100px;
+}
+
+/* 우상단 */
+.ps-top-right {
+  position: absolute;
+  top: 52px;
+  right: 60px;
+  z-index: 10;
+}
+
+.ps-collection {
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 4px;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+/* 좌하단: 제품명 */
+.ps-bottom-left {
+  position: absolute;
+  bottom: 60px;
+  left: 60px;
+  z-index: 10;
+}
+
+.ps-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: #1a2820;
+  margin: 0;
+}
+
+/* 우하단: 설명 */
+.ps-bottom-right {
+  position: absolute;
+  bottom: 60px;
+  right: 60px;
+  z-index: 10;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 280px;
+}
+
+.ps-desc {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #5a7060;
+  font-weight: 350;
+  margin: 0;
+}
+
+.ps-hint {
+  font-size: 0.72rem;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+/* 섹션 구분선 */
+.ps-section + .ps-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 60px;
+  right: 60px;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.06);
+  z-index: 10;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 48px 20px;
+  background: #f9fbf9;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  color: #aaa;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .ps-top-left  { top: 28px; left: 28px; }
+  .ps-top-right { top: 30px; right: 28px; }
+  .ps-bottom-left  { bottom: 40px; left: 28px; }
+  .ps-bottom-right { bottom: 40px; right: 28px; max-width: 200px; }
+  .ps-name { font-size: clamp(1.8rem, 7vw, 2.8rem); }
+}
